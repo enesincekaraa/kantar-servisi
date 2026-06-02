@@ -1,0 +1,38 @@
+spring:
+  config:
+    import: "optional:file:.env[.properties]"
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+rabbitmq:
+  exchange:
+    kantar: "kantar.exchange"
+  queue:
+    fatura-cikis: "fatura.kantar.cikis.kuyrugu"
+  routing-key:
+    kantar-cikis: "kantar.cikis.tamamlandi"
+
+logging:
+  level:
+    com.yolbulancelik.kantar: INFO
+    org.springframework: WARN
+  file:
+    name: logs/kantar-servisi.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/kantar-servisi-%d{yyyy-MM-dd}.log
+      max-history: 30
